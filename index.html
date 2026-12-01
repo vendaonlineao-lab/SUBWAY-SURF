@@ -891,14 +891,25 @@ body.game-mode .game-frame{
       <h1 class="title" style="font-size:24px">DESBLOQUEIO<br>DE SALDO</h1>
       <p class="subtitle">Assista o vídeo informativo até o final para processar seu saque com segurança imediata</p>
       <div class="vsl-area">
-        <iframe id="panda-4f7e8f56-e48e-406a-9254-d28aa976b296"
-          data-src="https://player-vz-d4d45976-c80.tv.pandavideo.com/embed/?v=4f7e8f56-e48e-406a-9254-d28aa976b296"
-          style="border:none;"
-          allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture"
-          allowfullscreen="true"
-          width="720"
-          height="360"
-          fetchpriority="high"></iframe>
+        <video
+
+    id="vsl-video"
+
+    controls
+
+    playsinline
+
+    preload="metadata"
+
+    width="100%"
+
+    style="width:100%; height:auto; display:block; border-radius:8px;">
+
+    <source src="https://media-files-nu.vercel.app/video.mp4" type="video/mp4">
+
+    O teu navegador não suporta a reprodução deste vídeo.
+
+</video>
       </div>
       <p class="warning-text" id="vsl-warning"><span class="warning-dot"></span> Assista o vídeo até o final para liberar o seu saque</p>
       <button class="btn btn-green btn-pulse" id="btn-final-saque" style="display:none">💰 LIBERAR MEU SAQUE AGORA</button>
