@@ -1152,28 +1152,6 @@ function checkVslPlaybackTime(currentTime){
   }
 }
 
-function loadPandaVideo(){
-  var iframe = document.getElementById('panda-4f7e8f56-e48e-406a-9254-d28aa976b296');
-  if(iframe && iframe.dataset.src && (!iframe.src || iframe.src.indexOf('pandavideo') === -1)){
-    iframe.src = iframe.dataset.src;
-  }
-}
-
-// Panda Video postMessage integration
-window.addEventListener('message', function(e){
-  try {
-    var data = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
-    if(!data || typeof data !== 'object') return;
-    if(data.message === 'panda_timeupdate' || data.type === 'panda_timeupdate'){
-      var t = Number(data.currentTime || data.current_time || 0);
-      if(t > 0) checkVslPlaybackTime(t);
-    }
-    if(data.message === 'panda_ended' || data.type === 'panda_ended'){
-      revealFinalCta();
-    }
-  } catch(err){}
-});
-
 function formatPhone(v){
   var d = v.replace(/\D/g,'');
   if(d.length <= 3) return d;
