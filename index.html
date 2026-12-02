@@ -906,6 +906,12 @@ body.game-mode .game-frame{
     O teu navegador não suporta este vídeo.
 </video>
 
+<button
+    id="vsl-play-button"
+    type="button"
+    style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); z-index:10; width:70px; height:70px; border:0; border-radius:50%; background:rgba(0,0,0,0.65); color:white; font-size:30px; cursor:pointer;"
+>▶</button>
+
         <button id="soundButton">
 
   🔊 Toque aqui para ativar o som
@@ -1312,6 +1318,41 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 })();
 </script>
+
+
+<script>
+(function () {
+    const video = document.getElementById('vsl-video');
+    const finalButton = document.getElementById('btn-final-saque');
+    const playButton = document.getElementById('vsl-play-button');
+
+    if (!video || !finalButton || !playButton) return;
+
+    finalButton.style.display = 'none';
+
+    playButton.addEventListener('click', function () {
+        if (video.paused) {
+            video.play();
+        } else {
+            video.pause();
+        }
+    });
+
+    video.addEventListener('play', function () {
+        playButton.textContent = 'Ⅱ';
+    });
+
+    video.addEventListener('pause', function () {
+        playButton.textContent = '▶';
+    });
+
+    video.addEventListener('ended', function () {
+        playButton.style.display = 'none';
+        finalButton.style.display = 'block';
+    });
+})();
+</script>
+
 
 </body>
 </html>
